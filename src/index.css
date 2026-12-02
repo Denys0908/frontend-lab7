@@ -1,0 +1,350 @@
+:root {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --text-primary: #1f2328;
+  --text-secondary: #57606a;
+  --border-color: #d0d7de;
+  --accent-color: #1d4ed8;
+  --accent-hover: #1e40af;
+  --danger-color: #b91c1c;
+  --danger-hover: #991b1b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.page-title {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.task-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.bio-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.bio-name {
+  margin: 0;
+  font-size: 24px;
+}
+
+.variant-hint {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background-color: #f0f6ff;
+  border-left: 3px solid var(--accent-color);
+  border-radius: 4px;
+}
+
+.bio-content p {
+  margin: 8px 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.bio-content h3 {
+  margin: 16px 0 6px;
+  padding: 4px 8px;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+.bio-list {
+  margin: 6px 0 12px;
+  padding-left: 26px;
+}
+
+.bio-list li {
+  margin: 4px 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.interactive-element {
+  cursor: pointer;
+  border: 1px dashed #93c5fd;
+  background-color: #f8fbff;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.interactive-element:hover {
+  border-color: var(--accent-color);
+}
+
+.interactive-element.is-colored {
+  border-color: transparent;
+}
+
+.target-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: #dbeafe;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.interactive-element.is-colored .target-badge {
+  color: inherit;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid currentColor;
+}
+
+/* Блок зображення та 4 кнопки керування */
+.city-image-block {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.city-images-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.city-figure {
+  margin: 0;
+  max-width: 100%;
+}
+
+.city-photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: width 0.2s ease;
+}
+
+.empty-image-note {
+  margin: 0;
+  padding: 14px 18px;
+  color: var(--text-secondary);
+  background-color: #f8fafc;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+}
+
+.image-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ctrl-btn {
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.ctrl-btn-danger {
+  background-color: var(--danger-color);
+}
+
+.ctrl-btn-danger:hover:not(:disabled) {
+  background-color: var(--danger-hover);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Навігація перемикання завдань */
+.app-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.app-top-bar .page-title {
+  margin: 0;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent-color);
+}
+
+.tab-btn.is-active {
+  color: #ffffff;
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.tasks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Завдання 2: Галерея товарів (GoodsGallery + GoodsCard) */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.items-counter {
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: #dbeafe;
+  border-radius: 999px;
+}
+
+.goods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.goods-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.goods-card:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.goods-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #eef2f6;
+  aspect-ratio: 4 / 3;
+}
+
+.goods-image {
+  width: 72%;
+  height: 72%;
+  max-width: 150px;
+  max-height: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+.goods-info {
+  padding: 16px 18px 18px;
+  text-align: center;
+}
+
+.goods-name {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.goods-price {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.goods-unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 860px) {
+  .goods-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .goods-grid {
+    grid-template-columns: 1fr;
+  }
+}
